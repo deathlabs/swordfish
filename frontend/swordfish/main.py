@@ -1,12 +1,12 @@
 # Standard library imports.
 from os import environ
-from requests import get, post
 from pathlib import Path
 from urllib.parse import quote
 from uuid import uuid4
 
 # Third party imports.
 import streamlit as st
+from requests import RequestException, get, post
 
 
 # Define a Profile class.
@@ -68,7 +68,7 @@ def get_emu_config_profiles() -> list:
     try:
         response.raise_for_status()
         return response.json()
-    except:
+    except (RequestException, ValueError):
         return ""
 
 
@@ -186,7 +186,7 @@ with st.sidebar:
                     profiles.append(profile)
                     st.session_state.selected_profile_name = name
                     st.rerun()
-                except Exception as e:
+                except (RequestException, ValueError) as e:
                     st.error(f"Failed to save profile: {e}")
 
     profile_names = [profile["name"] for profile in profiles]
