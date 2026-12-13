@@ -42,29 +42,22 @@ jobs:
   python-code-lint:
     name: Python Code Lint Scan
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        container:
-          - backend
-          - inference
-          - tools
     steps:
       - name: Clone Repository
         uses: actions/checkout@v7
       - name: Run Python Ruff
         uses: astral-sh/ruff-action@v4.1.0
         with:
-          args: check --output-format=sarif --output-file=${{ matrix.container }}-lint-python-code-scan.sarif ${{ matrix.container }}
+          args: check --output-format=sarif --output-file=lint-python-code-scan.sarif
       - name: Print Code Lint Scan
         if: always()
-        run: cat ${{ matrix.container }}-lint-python-code-scan.sarif
+        run: cat lint-python-code-scan.sarif
       - name: Upload Code Lint Scan
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.container }}-lint-python-code-scan
-          path: ${{ matrix.container }}-lint-python-code-scan.sarif
+          name: lint-python-code-scan
+          path: lint-python-code-scan.sarif
   
   dockerfile-lint:
     name: Dockerfile Lint Scan

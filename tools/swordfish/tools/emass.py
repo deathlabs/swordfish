@@ -1,13 +1,14 @@
 # Standard library imports.
 from base64 import b64decode
 from os import environ, path
-from ssl import SSLContext, PROTOCOL_TLS_CLIENT
+from ssl import PROTOCOL_TLS_CLIENT, SSLContext
 from tempfile import NamedTemporaryFile
-from urllib.request import urlopen, Request
+from urllib.request import Request, urlopen
+
+from fastmcp.dependencies import CurrentHeaders
 
 # Third party imports.
 from fastmcp.tools import tool
-from fastmcp.dependencies import CurrentHeaders
 
 # Set and check environment variables.
 EMASS_API_URL = environ["EMASS_API_URL"]
@@ -66,7 +67,7 @@ def _emass_get_request(path: str, headers: dict[str, str]) -> dict:
 
 @tool(description="Test connectivity to eMASS.")
 def test_connection(
-    headers: dict[str, str] = CurrentHeaders(),
+    headers: dict[str, str] = CurrentHeaders(),  # noqa: B008 - FastMCP dependency marker
 ) -> dict:
     response = _emass_get_request("/api", headers)
     return response
